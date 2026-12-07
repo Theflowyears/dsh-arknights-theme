@@ -18,6 +18,8 @@ a coat of theme paint.
 | --- | --- |
 | **导入本地图片当壁纸** / import a local picture | PNG · JPEG · WebP · GIF · AVIF，单张 ≤ 24 MB，最多 24 张；导入即解算 |
 | 在 12 张内置壁纸间切换 / switch the twelve | 每张的边缘虚化、羽化、玻璃浓度都是量出来的 |
+| 输入栏随内容增高 / expanding composer | 76 px 起步，自动长到 1.65 倍，之后在编辑区内滚动 |
+| 随机切换 / shuffle | 壁纸选择器里随机换一张，跳过当前壁纸 |
 | 调沉浸度 / dial the immersion | 0–100，滑杆旁的对比度读数是实测值 |
 
 ## 安装 / Install
@@ -25,7 +27,7 @@ a coat of theme paint.
 **预构建包（推荐） / Prebuilt tarball (recommended)**
 
 ```sh
-dsh plugin add https://github.com/Theflowyears/dsh-arknights-theme/releases/download/v1.1.8/dsh-arknights-theme-1.1.8.tgz
+dsh plugin add https://github.com/Theflowyears/dsh-arknights-theme/releases/download/v2.0.0/dsh-arknights-theme-2.0.0.tgz
 ```
 
 **从仓库安装 / From the repository**
@@ -104,7 +106,7 @@ This is the manual: what the package is made of, what is measured per wallpaper,
 glyph is used, how to rebuild it, and where its limits are. Installation and the highlight reel
 live on the repository front page.
 
-- 版本 / Version: **1.1.8**
+- 版本 / Version: **2.0.0**
 - 适用 / Requires: DSH Web，`@deepseek-ai/cordis` 4.x
 - 许可 / Licence: 代码 MIT，美术素材不在 MIT 范围内（见 [版权与署名](#版权与署名--rights-and-credit)）
 
@@ -139,6 +141,8 @@ but a page reload — the client re-fetches the live stylesheet with `no-store` 
 | 罗德岛图标体系 / Rhodes Island iconography | 侧栏品牌、新会话、文件夹、折叠、壁纸控件、选择器、输入栏圆章等全部换成游戏素材（逐项清单见下）/ Brand plate, new-session, folder rows, fold chip, wallpaper controls, picker, composer roundel — all game art, itemised below |
 | 壁纸选择器 / Wallpaper picker | 一键换壁纸：高清预览、每张的分析标签、沉浸度滑杆、可折叠的画师名单 / One-click wallpaper switching: hi-res previews, a per-image analysis label, the immersion dial, and the illustrator credit in a collapsible block |
 | 快速切换 / Quick step | 侧栏底部一个「切换」按钮直接下一张（Shift 反向），不用打开选择器 / One 切换 button steps straight to the next picture (Shift reverses) |
+| 自适应输入栏 / Expanding composer | 短消息保持 76 px，长消息随换行增长至约 125.4 px，随后内部滚动 / Starts at 76 px and grows with wrapping to about 125.4 px before scrolling internally |
+| 随机切换 / Shuffle | 在选择器点「随机切换」即可从内置和导入壁纸中换一张，跳过当前图 / Switch to another built-in or imported wallpaper from the picker |
 | 权限批准条 / Approval panel | 工具请求授权时，**允许**带阿米娅签名、**拒绝**带凯尔希签名 / When a tool needs approval, 允许 carries Amiya's signature and 拒绝 carries Kal'tsit's |
 | 选项卡 / Question card | 给出选项让你选的那张卡：**提交**带博士签名、**跳过本题**带特蕾西娅签名 / The card that offers you a choice: 提交 carries the Doctor's signature, 跳过本题 carries Theresa's |
 | 空会话页 / Blank session | 明日方舟字标 + 「重铸未来，方舟启航」艺术字 + 方舟配色的预览角标 / The Arknights wordmark, the 重铸未来，方舟启航 wordmark, and a preview badge in the game's palette |

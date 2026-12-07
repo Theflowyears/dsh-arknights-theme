@@ -983,8 +983,14 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-dock {
   padding: 16px;
   overflow-y: auto;
 }
+.amiya-picker__item {
+  position: relative;
+  min-width: 0;
+  display: flex;
+}
 .amiya-picker__cell {
   position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -1066,6 +1072,7 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-dock {
    confusing shape, not the convenient one. */
 .amiya-picker__import {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 0 16px 12px;
@@ -1153,14 +1160,17 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-dock {
   transition: opacity 140ms ease, background 140ms ease, border-color 140ms ease;
 }
 /* Revealed on hover *and* on keyboard focus, so it is not a mouse-only affordance. */
-.amiya-picker__cell:hover .amiya-picker__remove,
-.amiya-picker__cell:focus-within .amiya-picker__remove,
+.amiya-picker__item:hover .amiya-picker__remove,
+.amiya-picker__item:focus-within .amiya-picker__remove,
 .amiya-picker__remove:focus-visible {
   opacity: 1;
 }
 .amiya-picker__remove:hover {
   background: rgb(122 32 24 / 92%);
   border-color: rgb(242 140 128 / 88%);
+}
+@media (hover: none) {
+  .amiya-picker__remove { opacity: 1; }
 }
 
 /* --- 21. The illustrator credit, collapsed ---------------------------------------- */
@@ -1617,20 +1627,17 @@ html[data-amiya-skin='1'] [class*='_composerStack'] [data-composer-card] {
   padding-bottom: 8px;
 }
 
-/* A fixed text well. The host already ships the right machinery — the input sits in a
-   scroll box that is `overflow-y: auto` and capped by `--dsh-composer-text-max-height` —
-   so the well only has to be told its height: the variable caps the growth, and a height
-   (not a minimum) stops it collapsing on a short message. Past that the message scrolls,
-   which is what was asked for; it never grows the bar. The box is named by its
-   `data-input-scroll` attribute as well as its class, because the class list of the
-   editable inside it grows a second name when the composer is disabled. */
+/* Preserve the compact draft and let the host editor expand on wrapped lines or newlines.
+   Set the higher ceiling on the editor scrollport only; other composer cards share the seat token. */
 html[data-amiya-skin='1'] [class*='_composerSeat'] {
   --dsh-composer-text-max-height: 76px;
 }
-html[data-amiya-skin='1'] [class*='_composerStack'] [data-input-scroll],
-html[data-amiya-skin='1'] [class*='_composerStack'] [class$='_scroll'] {
-  height: 76px;
-  min-height: 76px;
+html[data-amiya-skin='1'] [class*='_composerStack'] [data-composer-card] :is([data-input-scroll], [class$='_scroll']) {
+  --amiya-composer-text-min-height: 76px;
+  height: auto;
+  min-height: var(--amiya-composer-text-min-height);
+  max-height: calc(var(--amiya-composer-text-min-height) * 1.65);
+  overflow-y: auto;
 }
 
 /* --- 19. A signature in the control row, between the wallpaper and model switches -- */
