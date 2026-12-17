@@ -1,5 +1,5 @@
 /* ==========================================================================
-   dsh-amiya-wallpaper 閳?Arknights / Rhodes Island skin
+   dsh-amiya-wallpaper —Arknights / Rhodes Island skin
    --------------------------------------------------------------------------
    Structure and the reasons for it:
 
@@ -12,7 +12,7 @@
 
    2. **The wallpaper is its own fixed layer, with the app stacked over it.** A
       background on the root element sits *under* everything the shell paints, so
-      any opaque surface above it hides the picture 閳?which is exactly how the
+      any opaque surface above it hides the picture —which is exactly how the
       wallpaper disappeared once. A layer with `#root` explicitly above it does
       not have that failure mode.
 
@@ -127,7 +127,7 @@ html[data-amiya-skin='1'] body[data-ds-dark-theme] {
   --dsw-alias-border-l2: rgb(242 181 68 / 34%);
   --dsw-alias-brand-primary: #f2b544;
   /* The adaptive ink. Hue and a touch of saturation come from the picture, so
-     the interface is warm over a warm wallpaper and cool over a cold one 閳?the
+     the interface is warm over a warm wallpaper and cool over a cold one —the
      text is never one of three greys. Lightness is solved per wallpaper against
      the worst surface the text can sit on, and polarity follows the palette, so
      this cannot repeat the white-on-white flip. */
@@ -171,7 +171,7 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) {
   --dsw-alias-border-l2: rgb(146 100 12 / 48%);
   --dsw-alias-brand-primary: #9a6710;
   /* The adaptive ink. Hue and a touch of saturation come from the picture, so
-     the interface is warm over a warm wallpaper and cool over a cold one 閳?the
+     the interface is warm over a warm wallpaper and cool over a cold one —the
      text is never one of three greys. Lightness is solved per wallpaper against
      the worst surface the text can sit on, and polarity follows the palette, so
      this cannot repeat the white-on-white flip. */
@@ -201,7 +201,7 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_centerCol'] {
    a style choice: `backdrop-filter` makes its element the containing block for
    every `position: fixed` descendant, and the settings panel renders inside the
    sidebar column. Putting the frost on the column trapped that panel inside the
-   column's ~280px box 閳?it opened as a cramped, unreadable patch in the sidebar
+   column's ~280px box —it opened as a cramped, unreadable patch in the sidebar
    instead of a centred dialog. A pseudo-element is not an ancestor of the real
    children, so the containment does not apply.
    `position: relative` on the column is safe: unlike filter/transform, it does
@@ -369,7 +369,7 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
 /* These are dossier shapes, not crystals. The originium shard that used to sit
    here failed for a reason brightness could not fix: a faceted crystal is not a
    folder, so even lifted to a pale silhouette there was nothing to recognise.
-   Both DOM shapes are covered 閳?where the class is on the icon's container the
+   Both DOM shapes are covered —where the class is on the icon's container the
    original SVG is replaced, and where it is on the SVG itself generated content
    simply does not render (it is invalid inside <svg>), so that case degrades to
    the recolour rather than blanking the icon. */
@@ -636,7 +636,7 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-action:hover {
 
    No positioning is declared either. The application already makes the seat sticky at
    the bottom of the column, raises it for an open trigger menu and switches it to
-   absolute when the composer is an overlay 閳?forcing those from here fought the last
+   absolute when the composer is an overlay —forcing those from here fought the last
    case and bought nothing. */
 html[data-amiya-skin='1'] [class*='_composerSeat'],
 html[data-amiya-skin='1'] [class*='_composerStack'] {
@@ -655,7 +655,7 @@ html[data-amiya-skin='1'] [class*='_composerStack'] [class$='_input'] {
 }
 
 /* --- The top of the column: no surface of its own --------------------- */
-/* The column paints nothing 閳?it is the wallpaper 閳?so the top must paint nothing
+/* The column paints nothing —it is the wallpaper —so the top must paint nothing
    either, and then it is continuous with everything below it by construction.
 
    It used to carry a frost. Two things were wrong with that: the selector matched
@@ -685,7 +685,7 @@ html[data-amiya-skin='1'] [class*='_centerCol'] [class$='_header']:has([class*='
 /* --- 10. One frame per control in the foot, not two ----------------------- */
 /* The foot already frames every control it contains. These two carried their own border
    on top of that, so the same edge had two 1px amber lines and the doubled edge read as
-   a pale band 閳?most visibly along the top of the pair. */
+   a pale band —most visibly along the top of the pair. */
 html[data-amiya-skin='1'] .amiya-footer .amiya-action,
 html[data-amiya-skin='1'] .amiya-footer .amiya-step {
   border: none;
@@ -805,11 +805,16 @@ html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_settingsArea']:not(:h
   width: 100%;
   min-height: 34px;
 }
-html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_footArea']:not(:has([role='dialog'], [role='alertdialog'])) button,
+/* The `button:not([class*='_triggerRow'] *):not([class*='_indicator'])` exclusions are not cosmetic. The host keeps
+   the settings gear, the connection dot and the desktop update pill in one compact row
+   (`_triggerRow`); stretching those to 100% each is what made the foot collapse the moment
+   an update appeared and added a third button to that row. Anything the host puts in its
+   own row stays the host's — including controls that do not exist yet. */
+html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_footArea']:not(:has([role='dialog'], [role='alertdialog'])) button:not([class*='_triggerRow'] *):not([class*='_indicator']),
 html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_footArea']:not(:has([role='dialog'], [role='alertdialog'])) a:not(.amiya-star),
-html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_footerActions']:not(:has([role='dialog'], [role='alertdialog'])) button,
+html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_footerActions']:not(:has([role='dialog'], [role='alertdialog'])) button:not([class*='_triggerRow'] *):not([class*='_indicator']),
 html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_footerActions']:not(:has([role='dialog'], [role='alertdialog'])) a:not(.amiya-star),
-html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_settingsArea']:not(:has([role='dialog'], [role='alertdialog'])) button,
+html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_settingsArea']:not(:has([role='dialog'], [role='alertdialog'])) button:not([class*='_triggerRow'] *):not([class*='_indicator']),
 html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_settingsArea']:not(:has([role='dialog'], [role='alertdialog'])) a:not(.amiya-star) {
   box-sizing: border-box;
   width: 100%;
@@ -824,14 +829,143 @@ html[data-amiya-skin='1'] [class*='_sidebarCol'] [class*='_settingsArea']:not(:h
   outline: 1px solid rgb(242 181 68 / 26%);
   outline-offset: -1px;
 }
-html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol'] [class*='_footArea']:not(:has([role='dialog'], [role='alertdialog'])) button,
-html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol'] [class*='_footerActions']:not(:has([role='dialog'], [role='alertdialog'])) button,
-html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol'] [class*='_settingsArea']:not(:has([role='dialog'], [role='alertdialog'])) button {
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol'] [class*='_footArea']:not(:has([role='dialog'], [role='alertdialog'])) button:not([class*='_triggerRow'] *):not([class*='_indicator']),
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol'] [class*='_footerActions']:not(:has([role='dialog'], [role='alertdialog'])) button:not([class*='_triggerRow'] *):not([class*='_indicator']),
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol'] [class*='_settingsArea']:not(:has([role='dialog'], [role='alertdialog'])) button:not([class*='_triggerRow'] *):not([class*='_indicator']) {
   background: rgb(154 103 16 / 10%);
   outline-color: rgb(146 100 12 / 32%);
 }
+
+/* --- 20c. The host's own control row -------------------------------------
+   Three things live in one line at the bottom of the column: the settings gear
+   (`_trigger`), the connection dot, and — only while an update is pending — the
+   desktop update pill (`_indicator`). The skin keeps them compact and in a row,
+   because that is what they are; the pill rules above were for slot entries that
+   read as navigation, and this row is chrome. */
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] > * {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+}
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-width: 0;
+  height: 30px;
+  min-height: 0;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  background: rgb(242 181 68 / 10%);
+  outline: 1px solid rgb(242 181 68 / 26%);
+  outline-offset: -1px;
+}
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button {
+  background: rgb(154 103 16 / 10%);
+  outline-color: rgb(146 100 12 / 32%);
+}
+
+/* --- 20d. The update prompt is a notification, not a row ------------------
+   `DesktopUpdateIndicator` appears in that row the moment a desktop update is
+   ready ("安装并重启"). In the stock interface the row is a line of small
+   controls and it fits; in this skin the foot is a stack of full-width rows, so
+   its arrival pushed the stack around — and the button is not navigation at all.
+   It is the one thing in the foot that says "something happened, act now", so it
+   leaves the flow entirely and is pinned to the window's top-right, where a toast
+   belongs, instead of widening the sidebar's column.
+
+   `position: fixed`, not absolute: it must sit at the window's corner whatever
+   the sidebar's width, scroll position or overlay state. No ancestor in the shell
+   or in this stylesheet creates a containing block (no transform / filter /
+   perspective on the column), so fixed still means the viewport here. The height
+   and padding are explicit because the generic pill rule above no longer sees it.
+
+   Only rendered while an update is pending, so there is nothing to hide: when the
+   host clears the state the node is gone. The icon in it is the host's download
+   glyph; the label is the host's own copy, in the host's language. */
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator'] {
+  box-sizing: border-box;
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: rgb(255 226 168);
+  background: rgb(26 19 8 / 94%);
+  border: 1px solid rgb(242 181 68 / 58%);
+  border-radius: 999px;
+  outline: none;
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 38%),
+    0 0 18px rgb(242 181 68 / 22%);
+  cursor: pointer;
+  animation: amiya-update-toast-in 200ms ease-out;
+}
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator']:hover {
+  color: rgb(255 240 205);
+  border-color: rgb(242 181 68 / 88%);
+  box-shadow:
+    0 8px 26px rgb(0 0 0 / 42%),
+    0 0 22px rgb(242 181 68 / 38%);
+}
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator']:focus-visible {
+  outline: 2px solid rgb(255 206 98);
+  outline-offset: 2px;
+}
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator'] {
+  color: rgb(84 56 6);
+  background: rgb(255 250 238 / 97%);
+  border-color: rgb(146 100 12 / 46%);
+  box-shadow:
+    0 8px 22px rgb(58 34 4 / 18%),
+    0 0 16px rgb(154 103 16 / 18%);
+}
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator']:hover {
+  color: rgb(60 38 2);
+  border-color: rgb(146 100 12 / 78%);
+}
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator'] [class*='_icon'] {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+@keyframes amiya-update-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 /* This skin's own entry: the picker and the quick switch on ONE row, as asked, and
-   the row is exactly the width of the foot column 閳?so it lines up with the context
+   the row is exactly the width of the foot column —so it lines up with the context
    overview above it instead of being a different width. */
 .amiya-footer {
   display: flex;
@@ -1343,7 +1477,7 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme])::after {
 
    Icons cannot take a `text-shadow`, so they get the same light as drop-shadows. The
    warm outer halo is what makes either of them read as a glow rather than a smudge, and
-   it is deliberately stronger than the first version 閳?"閺勫孩妯夋稉鈧悙?. */
+   it is deliberately stronger than the first version —"閺勫孩妯夋稉鈧悙?. */
 html[data-amiya-skin='1'] {
   --dsh-amiya-glow-text: 0 1px 2px rgb(0 0 0 / 82%), 0 0 10px rgb(0 0 0 / 60%),
     0 0 22px rgb(242 181 68 / 38%);
@@ -1398,7 +1532,7 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:
 /* --- 14. Readable dialogs over a visible picture --------------------------- */
 /* Colours only. While a dialog is open the skin's surfaces stay in force for the shell, so
    the wallpaper keeps showing; the dialog's own surfaces are pinned near-opaque so its text
-   is readable over that picture. Nothing here touches layout 閳?the dialog's arrangement is
+   is readable over that picture. Nothing here touches layout —the dialog's arrangement is
    DSH's own, and every sidebar-scoped rule stands down while it is open. */
 html[data-amiya-skin='1'] body[data-ds-dark-theme]:has([role='dialog']),
 html[data-amiya-skin='1'] body[data-ds-dark-theme]:has([role='alertdialog']) {
