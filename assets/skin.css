@@ -900,7 +900,9 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:
 html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator'] {
   box-sizing: border-box;
   position: fixed;
-  top: 14px;
+  /* The shell's own overlay clearance: titlebar height + 20px, 20px in fullscreen. A fixed
+     14px would sit inside the window's title band and could collide with the frame's controls. */
+  top: var(--dsh-frame-overlay-top, 34px);
   right: 16px;
   z-index: 60;
   display: inline-flex;
@@ -963,6 +965,79 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
     opacity: 1;
     transform: none;
   }
+}
+
+/* --- 20e. Host notices that land on the foot -------------------------------
+   Model-update and release notices arrive from the shell's frame-wide overlay,
+   positioned at the window's bottom-left — the one corner this skin gives to the
+   sidebar's foot. The card covered the footer rows, and a transient toast offers
+   no way to dismiss it early. `installNoticeGuard()` finds such a box and marks it
+   (`data-amiya-notice`); this is where it goes: the top-right corner, the same
+   place the desktop update prompt uses, so every "something happened" message
+   lands in one column of the window instead of on top of the navigation.
+
+   The guard layer holds only the ×. It is a sibling of the notice, not a child:
+   appending into the host's React-owned node would hand React a foreign child, and
+   a re-render could strand or double it. Clicking the × hides the notice with an
+   inline `display:none` the host's own unmount does not have to know about. */
+html[data-amiya-skin='1'] [data-amiya-notice='1'] {
+  position: fixed !important;
+  top: var(--dsh-frame-overlay-top, 34px) !important;
+  right: 16px !important;
+  bottom: auto !important;
+  left: auto !important;
+  max-width: min(420px, calc(100vw - 40px)) !important;
+  z-index: 70 !important;
+}
+html[data-amiya-skin='1'] [data-amiya-notice-dismissed='1'] {
+  display: none !important;
+}
+html[data-amiya-skin='1'] .amiya-notice-guard {
+  position: fixed;
+  top: var(--amiya-notice-top, 0px);
+  right: var(--amiya-notice-right, 0px);
+  z-index: 71;
+  display: flex;
+  pointer-events: none;
+}
+html[data-amiya-skin='1'] .amiya-notice-guard[data-amiya-notice-visible='0'] {
+  display: none;
+}
+html[data-amiya-skin='1'] .amiya-notice-guard__close {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: rgb(255 226 168);
+  background: rgb(26 19 8 / 94%);
+  border: 1px solid rgb(242 181 68 / 55%);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 32%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+html[data-amiya-skin='1'] .amiya-notice-guard__close:hover {
+  color: rgb(255 240 205);
+  border-color: rgb(242 181 68 / 88%);
+}
+html[data-amiya-skin='1'] .amiya-notice-guard__close:focus-visible {
+  outline: 2px solid rgb(255 206 98);
+  outline-offset: 2px;
+}
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-notice-guard__close {
+  color: rgb(84 56 6);
+  background: rgb(255 250 238 / 99%);
+  border-color: rgb(146 100 12 / 42%);
+  box-shadow: 0 2px 8px rgb(58 34 4 / 18%);
+}
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-notice-guard__close:hover {
+  color: rgb(60 38 2);
+  border-color: rgb(146 100 12 / 76%);
 }
 /* This skin's own entry: the picker and the quick switch on ONE row, as asked, and
    the row is exactly the width of the foot column —so it lines up with the context
