@@ -900,9 +900,10 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:
 html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) button[class*='_indicator'] {
   box-sizing: border-box;
   position: fixed;
-  /* The shell's own overlay clearance: titlebar height + 20px, 20px in fullscreen. A fixed
-     14px would sit inside the window's title band and could collide with the frame's controls. */
-  top: var(--dsh-frame-overlay-top, 34px);
+  /* The shell's overlay clearance (titlebar + 20px, 20px in fullscreen) plus one header row:
+     the first measurement put the toast at the clearance itself, where it landed on the header's
+     own right-hand icons. The extra 56px clears that row and still sits at the top of the window. */
+  top: calc(var(--dsh-frame-overlay-top, 34px) + 56px);
   right: 16px;
   z-index: 60;
   display: inline-flex;
@@ -982,7 +983,7 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
    inline `display:none` the host's own unmount does not have to know about. */
 html[data-amiya-skin='1'] [data-amiya-notice='1'] {
   position: fixed !important;
-  top: var(--dsh-frame-overlay-top, 34px) !important;
+  top: calc(var(--dsh-frame-overlay-top, 34px) + 56px) !important;
   right: 16px !important;
   bottom: auto !important;
   left: auto !important;
@@ -2313,88 +2314,61 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
 }
 
 /* --- 25. The star ask ------------------------------------------------------ */
-/* The corner of the foot, not a row of it: the ask floats into the top-right of the footer-action
-   list — the right half of the row the Remote pill sits on, which was empty — so the stack keeps its
-   working rows instead of growing a fifth one. `top: 5px` centres the 24px pill on the 34px row;
-   `z-index` puts it above the sibling wrappers it now overlaps in box terms, though not in pixels.
+/* A footnote line under the foot, in flow. It started as a floating pill in the corner of the
+   footer-action list, and that corner belongs to the first row there — which today is the
+   待处理改动 row, whose count sits exactly at that corner. The pill covered the number, so the
+   ask moved out of the corner and back into the column, where nothing overlaps anything: a slim,
+   borderless line centred under the account row.
 
-   **A descendant selector, not a child one — and that is the whole lesson of this section.** The
-   renderer wraps every slot outlet in a `[data-slot]` anchor with `display: contents`. Layout-wise the
-   occupants are flex items of `_footerActions` (contents children are promoted to the parent), but
-   DOM-wise their parent is that anchor — so `> .amiya-star` matched nothing, the float silently
-   no-op'd, and the star stayed a fifth row while everything else about the foot proved the stylesheet
-   had loaded. On this renderer, DOM parent ≠ layout parent: anything reaching a slot occupant from
-   the outside must use a descendant selector, or survive the anchor in the chain.
+   Deliberately NOT a pill like the rows above it. The foot's rows are 34px full-width controls;
+   a fourth slab would read as another control, and a fifth one is what made this column look
+   cramped in the first place. This is text with a star, one step down in weight and size — an ask,
+   not a button. The `:not(.amiya-star)` exclusions in section 20b keep the generic foot rules from
+   stretching it, and `align-self: center` puts it in the middle of the column.
 
-   Two known properties of this placement, both accepted deliberately: the corner belongs to whatever
-   row is first, so with the Remote plugin disabled it lands on the 待处理改动 row's right side (where
-   its count sits) instead — the ask is still at the top-right of the block, which is what it is for;
-   and in the 56px rail the Remote icon owns the whole row, so the component marks itself `is-rail`
-   there and stays a centred in-flow row.
-
-   A pill rather than a bare star, because an unlabelled glyph in a row of icons reads as another
-   control — the words 「点个星」 are what make it a request instead of a feature. Sized to its own
-   text, never stretched: the foot's other rows are 34px full-width buttons, and a fifth identical
-   slab is what made the column look cramped. The `min-height`/`width` below are explicit overrides
-   rather than an accident of specificity — see the `:not(.amiya-star)` exclusions in section 20b. */
-html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_footerActions'] {
-  position: relative;
-}
-html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_footerActions'] .amiya-star:not(.is-rail) {
-  position: absolute;
-  top: 5px;
-  right: 0;
-  margin: 0;
-  z-index: 2;
-}
+   The slot renderer wraps occupants in a `[data-slot]` anchor with `display: contents`, so the
+   selector has to be a descendant one: `> .amiya-star` matches nothing here. */
 html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star {
   display: inline-flex;
   align-self: center;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   width: auto;
   min-width: 0;
-  height: 24px;
+  height: 20px;
   min-height: 0;
   margin: 0 auto;
-  padding: 0 12px;
+  padding: 0 6px;
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.14em;
   line-height: 1;
-  color: rgb(255 214 140 / 86%);
+  color: rgb(255 214 140 / 62%);
   text-decoration: none;
   background: transparent;
-  border: 1px solid rgb(242 181 68 / 30%);
-  border-radius: 999px;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
   transition:
-    background 140ms ease,
-    border-color 140ms ease,
-    box-shadow 140ms ease,
-    color 140ms ease;
+    color 140ms ease,
+    background 140ms ease;
 }
 html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star:hover {
   color: rgb(255 232 178);
-  background: rgb(242 181 68 / 14%);
-  border-color: rgb(242 181 68 / 70%);
-  box-shadow: 0 0 12px rgb(242 181 68 / 34%);
+  background: rgb(242 181 68 / 12%);
 }
 html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star {
-  color: rgb(122 82 8 / 92%);
-  border-color: rgb(146 100 12 / 34%);
+  color: rgb(122 82 8 / 62%);
 }
 html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star:hover {
   color: rgb(78 52 4);
-  background: rgb(146 100 12 / 12%);
-  border-color: rgb(146 100 12 / 62%);
-  box-shadow: 0 0 10px rgb(146 100 12 / 26%);
+  background: rgb(146 100 12 / 10%);
 }
 html[data-amiya-skin='1'] .amiya-star__glyph {
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
-  filter: drop-shadow(0 0 4px rgb(242 181 68 / 70%));
+  filter: drop-shadow(0 0 4px rgb(242 181 68 / 60%));
 }
 html[data-amiya-skin='1'] .amiya-star__text {
   white-space: nowrap;
