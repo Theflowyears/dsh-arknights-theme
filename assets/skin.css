@@ -1055,10 +1055,12 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-notice-guard__cl
 }
 html[data-amiya-skin='1'] .amiya-footer .amiya-action,
 html[data-amiya-skin='1'] .amiya-footer .amiya-step {
+  box-sizing: border-box;
   flex: 1 1 0;
-  width: auto;
+  width: 100%;
   min-width: 0;
-  height: 34px;
+  height: 34px !important;
+  min-height: 34px !important;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
@@ -2327,12 +2329,17 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
    anchor with display: contents, so a child selector would match nothing. In the 56px rail the
    component hides its label (the is-rail class is applied when wide === false). */
 html[data-amiya-skin='1'] .amiya-footer .amiya-star {
-  box-sizing: border-box;
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
-  height: 34px;
-  min-height: 0;
+  box-sizing: border-box !important;
+  /* A grid item stretches to its track only while width is auto; the flex sizing below is for
+     hosts that lay the row out as flex. Both are pinned because a live build showed the star at
+     its 20px footnote size while its neighbours were 34px — a leftover rule somewhere beat the
+     plain declarations. */
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  justify-self: stretch;
   margin: 0;
   padding: 0 6px;
   display: inline-flex;
