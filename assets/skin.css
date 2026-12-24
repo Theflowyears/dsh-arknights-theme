@@ -1043,9 +1043,12 @@ html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-notice-guard__cl
 /* This skin's own entry: the picker and the quick switch on ONE row, as asked, and
    the row is exactly the width of the foot column —so it lines up with the context
    overview above it instead of being a different width. */
+/* Three equal columns, not flex: with flex-grow and different paddings (the wallpaper button has
+   an icon and 10px of side padding, the others do not) the outer widths came out 101/81/93 at the
+   real 288px column width. A grid track is equal for all three regardless of their content. */
 .amiya-footer {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 6px;
   width: 100%;
@@ -2314,66 +2317,64 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
 }
 
 /* --- 25. The star ask ------------------------------------------------------ */
-/* A footnote line under the foot, in flow. It started as a floating pill in the corner of the
-   footer-action list, and that corner belongs to the first row there — which today is the
-   待处理改动 row, whose count sits exactly at that corner. The pill covered the number, so the
-   ask moved out of the corner and back into the column, where nothing overlaps anything: a slim,
-   borderless line centred under the account row.
+/* Third item of the wallpaper row — same height (34px), same 12px radius, same amber wash as the
+   wallpaper and quick-switch buttons beside it. It used to be its own row (a fifth slab, then a
+   floating pill that covered the todo count, then a centred footnote line); every separate
+   placement either overlapped a neighbour or broke the column's rhythm. Three equal items in one
+   row is the only arrangement with nothing to overlap and one baseline to align to.
 
-   Deliberately NOT a pill like the rows above it. The foot's rows are 34px full-width controls;
-   a fourth slab would read as another control, and a fifth one is what made this column look
-   cramped in the first place. This is text with a star, one step down in weight and size — an ask,
-   not a button. The `:not(.amiya-star)` exclusions in section 20b keep the generic foot rules from
-   stretching it, and `align-self: center` puts it in the middle of the column.
-
-   The slot renderer wraps occupants in a `[data-slot]` anchor with `display: contents`, so the
-   selector has to be a descendant one: `> .amiya-star` matches nothing here. */
-html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star {
+   It is a descendant selector on purpose: the slot renderer wraps occupants in a [data-slot]
+   anchor with display: contents, so a child selector would match nothing. In the 56px rail the
+   component hides its label (the is-rail class is applied when wide === false). */
+html[data-amiya-skin='1'] .amiya-footer .amiya-star {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 6px;
   display: inline-flex;
-  align-self: center;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  width: auto;
-  min-width: 0;
-  height: 20px;
-  min-height: 0;
-  margin: 0 auto;
-  padding: 0 6px;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   line-height: 1;
-  color: rgb(255 214 140 / 62%);
+  color: rgb(242 181 68 / 92%);
   text-decoration: none;
-  background: transparent;
+  background: rgb(242 181 68 / 10%);
   border: none;
-  border-radius: 8px;
+  outline: 1px solid rgb(242 181 68 / 26%);
+  outline-offset: -1px;
+  border-radius: 12px;
   cursor: pointer;
-  transition:
-    color 140ms ease,
-    background 140ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
-html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star:hover {
+html[data-amiya-skin='1'] .amiya-footer .amiya-star:hover {
   color: rgb(255 232 178);
-  background: rgb(242 181 68 / 12%);
+  background: rgb(242 181 68 / 20%);
 }
-html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star {
-  color: rgb(122 82 8 / 62%);
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-footer .amiya-star {
+  color: rgb(146 100 12 / 92%);
+  background: rgb(154 103 16 / 10%);
+  outline-color: rgb(146 100 12 / 32%);
 }
-html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) .amiya-star:hover {
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) .amiya-footer .amiya-star:hover {
   color: rgb(78 52 4);
-  background: rgb(146 100 12 / 10%);
+  background: rgb(154 103 16 / 18%);
 }
 html[data-amiya-skin='1'] .amiya-star__glyph {
   font-size: 10px;
   line-height: 1;
-  filter: drop-shadow(0 0 4px rgb(242 181 68 / 60%));
 }
 html[data-amiya-skin='1'] .amiya-star__text {
   white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.06em;
 }
-/* A keyboard reader gets the same target a mouse does, and it is a real focusable link. */
 html[data-amiya-skin='1'] .amiya-star:focus-visible {
   outline: 2px solid rgb(255 206 98);
   outline-offset: 2px;
