@@ -850,13 +850,21 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
   min-width: 0;
   margin: 0;
 }
-html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] > * {
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] > *:not(:has(button[aria-haspopup='menu'])) {
   flex: none;
   width: auto;
   min-width: 0;
   min-height: 0;
 }
-html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button {
+/* The account menu lives in settings.launcher, i.e. inside this same host row. Its wrapper is the
+   row's flexible item; the host already gives it flex:1, and this keeps it that way if the slot
+   anchor is display:contents (then its child is the flex item). */
+[class*='_triggerRow'] > *:has(button[aria-haspopup='menu']) {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button:not([aria-haspopup='menu']) {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -874,9 +882,45 @@ html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role
   outline: 1px solid rgb(242 181 68 / 26%);
   outline-offset: -1px;
 }
-html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button {
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button:not([aria-haspopup='menu']) {
   background: rgb(154 103 16 / 10%);
   outline-color: rgb(146 100 12 / 32%);
+}
+
+/* The account launcher (settings.launcher occupant) shares the host's _triggerRow with the gear and
+   the update pill. The compact rule above sized it to its text — a 30px pill floating at the left
+   of an empty row. It is a row of the foot like 待处理改动: full width, 34px, same radius and wash.
+   Its content stays the host's (avatar, masked contact, the menu itself). */
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button[aria-haspopup='menu'] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: rgb(242 181 68 / 10%);
+  outline: 1px solid rgb(242 181 68 / 26%);
+  outline-offset: -1px;
+}
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button[aria-haspopup='menu']:hover {
+  background: rgb(242 181 68 / 20%);
+}
+html[data-amiya-skin='1'] body:not([data-ds-dark-theme]) [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button[aria-haspopup='menu'] {
+  background: rgb(154 103 16 / 10%);
+  outline-color: rgb(146 100 12 / 32%);
+}
+/* Collapsed rail: a round 36px target, icon only, like the host's own collapsed trigger. */
+html[data-amiya-skin='1'] [class*='_sidebarCol']:not(:has([role='dialog'], [role='alertdialog'])) [class*='_triggerRow'] button[aria-haspopup='menu'][data-collapsed='true'] {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
 }
 
 /* --- 20d. The update prompt is a notification, not a row ------------------
